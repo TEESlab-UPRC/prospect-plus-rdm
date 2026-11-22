@@ -39,11 +39,7 @@ const ans2Obj = answers => Object.fromEntries(answers.map(d => [d.questionId, d.
         .reduce((a, c) => a.has(c[0]) ? Object.assign(a.get(c[0]), c[1]) && a : a.set(c[0], c[1]), new Map())); // merge multiple entries belonging to the same questions and transform entry array to object
 const centerToChart = () => {
     let chart = document.getElementById("visible-chart");
-    addEventListener("scrollend", function scr(){
-        removeEventListener("scrollend", scr);
-        if(!chart || !isCentered(chart)) setTimeout(() => centerToChart(), 5); // retry
-    });
-    centerTo(chart);
+    centerTo(chart, true);
 };
 
 export default function Questionnaire({ auth, env, locale, questionnaire, currentAnswers, currentEnablerAnswers, analysisTitle, isLegacyAnalysis }) {

@@ -30,17 +30,20 @@ export const setFormData = (form, data, preSetCallback = null) => data && Object
 
 export const getFormData = form => Object.fromEntries(Array.from(new FormData(form).entries()).map(e => e[1] == 'N/A' ? [e[0], null] : e));
 
-export const centerTo = el => el ? el.scrollIntoView({
+export const centerTo = async (el, alignToTop = false) => el ? await el.scrollIntoView({
     behavior: "smooth",
-    block: "center",
+    block: alignToTop ? "start" : "center",
     inline: "center"
 }) : false;
 
-export const isCentered = el => {
+export const isCentered = (el, alignedToTop = false) => {
     let rect = el.getBoundingClientRect();
     let vp = window.visualViewport;
     let scrPT = parseInt(getComputedStyle(document.documentElement).scrollPaddingTop.match(/\d+/));
-    return Math.abs(rect.top + el.offsetParent.offsetTop - scrPT + rect.height / 2 - (vp.offsetTop + vp.height / 2)) < 2;
+    let dist;
+    if(alignedToTop) dist = rect.top - scrPT - vp.offsetTop;
+    else dist = rect.top + el.offsetParent.offsetTop - scrPT + rect.height / 2 - (vp.offsetTop + vp.height / 2);
+    return Math.abs(dist) < 2;
 };
 
 export default {

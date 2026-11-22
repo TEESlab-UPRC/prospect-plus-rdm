@@ -14,8 +14,8 @@ const MenuBar = ({ user }) => {
             </div>
             <div>
                 <div className="menubar-links">
-                    <GlossaryLink text={t("Glossary of financial terms")} className="hidden min-[842px]:block"/>
-                    <GlossaryLink text={t("Glossary")} className="min-[842px]:hidden"/>
+                    <GlossaryLink text={t("Glossary of financial terms")} className="hidden min-[925px]:block"/>
+                    <GlossaryLink text={t("Glossary")} className="min-[925px]:hidden"/>
                     <GuidelinesLink text={t("Guidelines")}/>
                 </div>
                 <Menu user={user}/>

@@ -18,4 +18,4 @@
 .welcome-pp-logo a + h3 {@apply sm:scale-100 scale-95;}
 
 .consortium-logos {@apply flex flex-row flex-wrap items-center justify-center gap-5 py-1;}
-.consortium-logos img {@apply max-h-[4.5rem] max-w-[6.0rem] block w-full h-auto;}
+.consortium-logos img {@apply max-h-[4.5rem] max-w-[4.3rem] block w-full h-auto;}

@@ -21,11 +21,18 @@ class AnalysisInfoController extends Controller{
             'info' => static::analysisInfo($analysis)
         ]);
         else{
-            if($request->user()) $analysis = Analysis::where('user_id', $request->user()->id)
+            $info = null;
+            if($request->user()){
+                $analysis = Analysis::where('user_id', $request->user()->id)
                     ->latest()->first();   // get user's latest analysis
+                if($analysis){
+                    $info = static::analysisInfo($analysis, true);
+                    if($analysis->sector?->isLegacy) unset($info['sector']);    // can't select the same sector in new analysis, if the sector is a legacy one
+                }
+            }
             session([
                 'infoEditMode' => false,
-                'info' => $analysis ? static::analysisInfo($analysis, true) : null
+                'info' => $info
             ]);
         }
         return to_route('info.render');

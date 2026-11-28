@@ -21,6 +21,18 @@ const transSTc = (c, pWR = 10, pHR = 10) => {
 
 const transST = root => Array.from(root.getElementsByClassName("sector-title-container")).forEach(c => transSTc(c));
 
+const ImgLink = ({img, dest}) => {
+    const { t } = useTransHelper();
+    return (
+        <PostLink href={route('questionnaire.load')} data={{type: 'rdm', title: dest}} child={
+            <>
+                <img src={img} onLoad={e => transST(e.target.parentElement)}/>
+                <div className="sector-title-container"><span>{t(dest)}</span></div>
+            </>
+        }/>
+    );
+};
+
 export default function SectorSelection({ auth, env, locale }) {
     const { t } = useTransHelper();
     var animFrame = null;
@@ -40,15 +52,6 @@ export default function SectorSelection({ auth, env, locale }) {
             animFrame = postAnimFrame(() => transST(document.body));
         };
     }), []);
-
-    const ImgLink = ({img, dest}) => (
-        <PostLink href={route('questionnaire.load')} data={{type: 'rdm', title: dest}} child={
-            <>
-                <img src={img} onLoad={e => transST(e.target.parentElement)}/>
-                <div className="sector-title-container"><span>{t(dest)}</span></div>
-            </>
-        }/>
-    );
 
     return (
         <Layout title="Sector Selection" auth={auth} env={env} locale={locale} className="text-center">

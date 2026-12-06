@@ -86,6 +86,7 @@ const getContainerRect = (id, key) => {
     return [rect.width, rect.height];
 }
 
+
 const ExtendedBaseBar = ({ x, width, ...props }) => (<Rectangle {...props} x={x - 1} width={width + 1}/>);  // patch to fill gaps from rendering imperfections by extending a pixel to the left (skipped for first segment/bar)
 
 const BaseBarLabel = ({ enablerNum, width, ...props }) => (<Label {...props} dx={(Math.max(enablerNum, 1) - 1) * width / 2} width={width}/>);   // Base bar label added to first segment/bar only and then centered according to the total width
@@ -93,6 +94,15 @@ const BaseBarLabel = ({ enablerNum, width, ...props }) => (<Label {...props} dx=
 const LegendText = (id, value, entry, index, props) => (<svg {...props} className='svg-autocrop'>
     <text className={`pp-${id}-bar-legend-rlabel`} dominantBaseline="hanging" x={0} y={0}>{value}</text>
 </svg>);
+
+const BaseBar = ({ chartID, enablerIndex, enablerValIDs, stackId = null, onAnimationStart, baseColor, isOffscreen }) => (
+    <Bar {...{ stackId }} name="Base Score" {...(isOffscreen ? {animationDuration: 0} : {})} dataKey="result" fill={baseColor} {...(enablerIndex > 0 ? {shape: ExtendedBaseBar, legendType: 'none'} : {onAnimationStart})}>
+        {enablerIndex == 0 && (
+            <LabelList dataKey="result" position="insideTop" offset={isOffscreen ? 12 : 10} content={props => BaseBarLabel({enablerNum: enablerValIDs.length, ...props})} formatter={Math.round} fill="#fff" className={`pp-${chartID}-bar-rlabel`} background={{ rx: 10, padding: { x: 6, y: 2 }, fillOpacity: 0.2, fill: '#000' }}/>
+        )}
+    </Bar>
+);
+
 
 const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title, enablers, onLoaded = null, isOffscreen = false }) => {
     const enablerIdKeyMap = useMemo(() => Object.fromEntries(enablers.map(e => e.id).sort((a, b) => a - b).map((id, i) => [id, i + 1])), [enablers]);
@@ -105,6 +115,11 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
     const [loaded, setLoaded] = useState({bar: false, radar: false});
     const fontFamily = getCSSVar("pp-font-sans");
     const id = isOffscreen ? "offscreen-chart" : "visible-chart";
+
+    const onBarAnimationStart = () => {
+        onBarResize(...getContainerRect(id, 'bar'), barChartPercentages.length, enablerValIDs.length, id);
+        markLoaded('bar');
+    };
 
     const markLoaded = (key) => {
         if(allLoaded || loaded[key]) return;
@@ -139,11 +154,7 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
                 <>{enablerValIDs.map((eID, ei) => {
                     let enablerKey = `enabler-${enablerIdKeyMap[eID]}`;
                     return (<Fragment key={`bar-stack-${enablerKey}`}>
-                        <Bar name="Base Score" {...(isOffscreen ? {animationDuration: 0} : {})} stackId={enablerKey} dataKey="result" fill={baseColor} {...(ei > 0 ? {shape: ExtendedBaseBar, legendType: 'none'} : {onAnimationStart: () => { onBarResize(...getContainerRect(id, 'bar'), barChartPercentages.length, enablerValIDs.length, id); markLoaded('bar'); }})}>
-                            {ei == 0 && (
-                                <LabelList dataKey="result" position="insideTop" offset={isOffscreen ? 12 : 10} content={props => BaseBarLabel({enablerNum: enablerValIDs.length, ...props})} formatter={Math.round} fill="#fff" className={`pp-${id}-bar-rlabel`} background={{ rx: 10, padding: { x: 6, y: 2 }, fillOpacity: 0.2, fill: '#000' }}/>
-                            )}
-                        </Bar>
+                        <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} stackId={enablerKey} enablerIndex={ei} chartID={id} onAnimationStart={onBarAnimationStart} />
                         <ZIndexLayer zIndex={1}>
                             <Bar name={enablerTitles[eID]} {...(isOffscreen ? {animationDuration: 0} : {})} stackId={enablerKey} dataKey={d => d.enablers[eID]} fill={enablerColors[eID]} legendType='triangle'>
                                 <LabelList dataKey={d => d.enablers[eID]} position="top" offset={isOffscreen ? 8 : 4} formatter={Math.round} fill={enablerColors[eID]} className={`pp-${id}-bar-rlabel`}/>

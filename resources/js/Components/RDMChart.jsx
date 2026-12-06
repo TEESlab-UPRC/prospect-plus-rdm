@@ -107,7 +107,7 @@ const BaseBar = ({ chartID, enablerIndex, enablerValIDs, stackId = null, onAnima
 const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title, enablers, onLoaded = null, isOffscreen = false }) => {
     const enablerIdKeyMap = useMemo(() => Object.fromEntries(enablers.map(e => e.id).sort((a, b) => a - b).map((id, i) => [id, i + 1])), [enablers]);
     const enablerTitles = useMemo(() => Object.fromEntries(enablers.map(e => [e.id, e.title])), [enablers]);
-    const enablerValIDs = useMemo(() => Array.from(new Set(barChartPercentages.flatMap(e => Object.keys(e.enablers)))), [barChartPercentages]);
+    const enablerValIDs = useMemo(() => Array.from(new Set(barChartPercentages.flatMap(e => Object.keys(e.enablers ?? {})))), [barChartPercentages]);
     const enablerColors = useMemo(() => Object.fromEntries(enablerValIDs.map(eID => [eID, getCSSVar(`pp-enabler-${enablerIdKeyMap[eID]}`)])), [enablerValIDs]);
     const enablerTitleKey = useMemo(() => Object.fromEntries(Object.entries(enablerTitles).map(([id, t]) => [t, enablerIdKeyMap[id]])), [enablerTitles]);
     const { t } = useTransHelper();
@@ -151,7 +151,7 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
                 <CartesianGrid strokeDasharray="3 3"/>
                 <XAxis dataKey="title" interval={0} tick={<CustomizedAxisTick isYAxis={false} className={`pp-${id}-bar-rschemes`} style={{ fontWeight: 'bold', fill: '#777' }} offset={isOffscreen ? 8 : 2}/>}/>
                 <YAxis fontSize={15} domain={[0, 100]} tickCount={11} interval="preserveStartEnd" tick={<CustomizedAxisTick isYAxis={true} className={`pp-${id}-bar-rval`} offset={isOffscreen ? 4 : 1}/>}/>
-                <>{enablerValIDs.map((eID, ei) => {
+                {enablerValIDs.length > 0 ? enablerValIDs.map((eID, ei) => {
                     let enablerKey = `enabler-${enablerIdKeyMap[eID]}`;
                     return (<Fragment key={`bar-stack-${enablerKey}`}>
                         <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} stackId={enablerKey} enablerIndex={ei} chartID={id} onAnimationStart={onBarAnimationStart} />
@@ -161,7 +161,9 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
                             </Bar>
                         </ZIndexLayer>
                     </Fragment>);
-                })}</>
+                }) : (
+                    <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} enablerIndex={0} chartID={id} onAnimationStart={onBarAnimationStart} />
+                )}
                 <Legend itemSorter={({ value }) => enablerTitleKey[value] ?? -1} formatter={(value, entry, index) => LegendText(id, value, entry, index, { style: { fontFamily: fontFamily, fill: '#777' } })} />
             </BarChart>
         </ResponsiveContainer>

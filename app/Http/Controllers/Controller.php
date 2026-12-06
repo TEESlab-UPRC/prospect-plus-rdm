@@ -41,10 +41,10 @@ class Controller extends BaseController{
 
     static function mapInfoRev(array $info){    // foreign IDs -> values (user options only)
         return static::mapInfoEntries($info, [
-            'plan_id' => ['plan', fn($v) => Plan::find($v)->value('answer')],
-            'type_id' => ['type', fn($v) => Type::find($v)->value('answer')],
-            'phase_id' => ['phase', fn($v) => Phase::find($v)->value('answer')],
-            'sector_id' => ['sector', fn($v) => Questionnaire::find($v)->value('title')]
+            'plan_id' => ['plan', fn($v) => Plan::find($v)->answer],
+            'type_id' => ['type', fn($v) => Type::find($v)->answer],
+            'phase_id' => ['phase', fn($v) => Phase::find($v)->answer],
+            'sector_id' => ['sector', fn($v) => Questionnaire::find($v)->title]
         ]);
     }
 

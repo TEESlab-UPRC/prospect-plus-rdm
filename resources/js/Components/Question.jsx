@@ -25,6 +25,7 @@ const AnswerList = ({ questionID, ansKeyPrefix, answers, currentAns, required, s
 const Question = ({ question, answers, currentAnswers, required, schemes = [], questionnaireID = null, num = null, multipleAllowed = false, onChange = null}) => {
     const currentAns = currentAnswers ? currentAnswers[question.id] : null;
     const commonAnsListProps = {answers, currentAns, required, multipleAllowed, onChange, questionnaireID, questionID: question.id};
+    const commonAnsKeyPrefix = `${questionnaireID == null ? '' : `q${questionnaireID}`}q${question.id}`;
     const { t } = useTransHelper();
 
     return (
@@ -35,11 +36,11 @@ const Question = ({ question, answers, currentAnswers, required, schemes = [], q
             </div>
             {question.split_scheme_answers ? (
                 <div className="flex flex-row flex-wrap mx-8 gap-y-6 gap-x-12" children={
-                    schemes.filter(s => s.questions.includes(question.id)).map(s => [s, `q${question.id}s${s.id}`]).map((m, i) => (
+                    schemes.filter(s => s.questions.includes(question.id)).map(s => [s, `${commonAnsKeyPrefix}s${s.id}`]).map((m, i) => (
                         <AnswerList ansKeyPrefix={m[1]} key={m[1]} scheme={m[0]} num={i+1} {...commonAnsListProps} />
                     ))
                 } />
-            ) : (<AnswerList ansKeyPrefix={`q${question.id}`} {...commonAnsListProps} />)}
+            ) : (<AnswerList ansKeyPrefix={commonAnsKeyPrefix} {...commonAnsListProps} />)}
         </div>
     );
 };

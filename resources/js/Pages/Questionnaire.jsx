@@ -164,7 +164,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
                                     <h3 className="text-xl font-bold text-gray-700">{e.title}</h3>
                                     <div className="flex flex-col gap-5">
                                         {e.questions.map((q, i) => (
-                                            <Question question={q} answers={q.answers} currentAnswers={currentEnablerAnswersState} key={`eq${q.id}`} num={i+1} required={!env.debug}/>
+                                            <Question question={q} answers={q.answers} questionnaireID={e.id} currentAnswers={currentEnablerAnswersState} key={`eq${q.id}`} num={i+1} required={!env.debug}/>
                                         ))}
                                     </div>
                                 </div>

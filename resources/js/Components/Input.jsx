@@ -7,7 +7,7 @@ const Input = ({ name, label = null, options = {}, type = "text", defaultValue =
     error = error ?? errorObj[name];
     defaultValue = defaultValue ?? (formObj.data ? formObj.data[name] : null);
     checked = checked ?? defaultValue;
-    if (options.length > 0 && !defaultValue && required) defaultValue = "N/A";
+    if (options.length > 0 && !defaultValue && !required) defaultValue = "N/A";
 
     var onChangeD = e => {
         onChange && onChange(e);

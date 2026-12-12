@@ -77,7 +77,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
         if(answers.length == 0) return;
         let answersWithInversions = getAnswersWithInversions(answers);
         if(isRDM) setResult(questionnaire.schemes.map(s => ({ // for each scheme included in this questionnaire
-            'title': s.title,
+            'title': t(s.title),
             'result': reduceAns2Percent(answersWithInversions.filter(a => a.schemeId == s.id || (a.schemeId == null && s.questions.includes(a.questionId)))), // filter for included questions in scheme (and scheme, for questions requiring separate answers) and reduce answers to percentage
             'enablers': {9: 5, 10: 14, 11: 8}
         })));
@@ -143,7 +143,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
                     <Question question={q} answers={questionnaire.answers} schemes={questionnaire.schemes} currentAnswers={currentAnswersState} key={`q${q.id}`} num={i+1} required={!env.debug}/>
                 )) : Object.entries(Object.groupBy(questionnaire.questions, q => q.pillar_id)).map(([pID, Qs]) => (
                     <div className="flex flex-col gap-5 mt-1" key={`pq${pID}`}>
-                        <h3 className="text-xl font-bold text-gray-700">{pillarMap[pID].title}</h3>
+                        <h3 className="text-xl font-bold text-gray-700">{t(pillarMap[pID].title)}</h3>
                         <div className="flex flex-col gap-5">{...Qs.map((q, i) => (
                             <Question question={q} answers={questionnaire.answers} schemes={questionnaire.schemes} currentAnswers={currentAnswersState} key={`q${q.id}`} num={i+1} required={!env.debug}/>
                         ))}</div>
@@ -161,7 +161,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
                         <div className="flex flex-col gap-5">
                             {questionnaire.enablers.filter(e => enabledEnablers[e.id]).map(e => (
                                 <div className="flex flex-col gap-5 mt-1" key={`e${e.id}`}>
-                                    <h3 className="text-xl font-bold text-gray-700">{e.title}</h3>
+                                    <h3 className="text-xl font-bold text-gray-700">{t(e.title)}</h3>
                                     <div className="flex flex-col gap-5">
                                         {e.questions.map((q, i) => (
                                             <Question question={q} answers={q.answers} questionnaireID={e.id} currentAnswers={currentEnablerAnswersState} key={`eq${q.id}`} num={i+1} required={!env.debug}/>
@@ -176,7 +176,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
             </form>
             {filled && (<>
                 {isRDM ? (<>
-                    <RDMChart barChartPercentages={result} radarChartPercentages={questionnaire.pillars.map((p, i) => ({pillar: p.title, score: [60,60,20,70,45,50][i]})) /* TODO radar chart pillar percentages */} baseColor={colorMap[questionnaire.title]} title={questionnaire.title} enablers={questionnaire.enablers} onLoaded={onChartLoad} />
+                    <RDMChart barChartPercentages={result} radarChartPercentages={questionnaire.pillars.map((p, i) => ({pillar: t(p.title), score: [60,60,20,70,45,50][i]})) /* TODO radar chart pillar percentages */} baseColor={colorMap[questionnaire.title]} title={questionnaire.title} enablers={questionnaire.enablers} onLoaded={onChartLoad} />
                     {isEdit ? ( // edit mode
                         <DLBtn />
                     ) : (
@@ -208,7 +208,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
                 <div id="offscreen-chart-container">
                     <div>
                         {isRDM ? (
-                            <RDMChart barChartPercentages={result} radarChartPercentages={questionnaire.pillars.map((p, i) => ({pillar: p.title, score: [60,60,20,70,45,50][i]})) /* TODO radar chart pillar percentages */} baseColor={colorMap[questionnaire.title]} title={questionnaire.title} enablers={questionnaire.enablers} isOffscreen={true} />
+                            <RDMChart barChartPercentages={result} radarChartPercentages={questionnaire.pillars.map((p, i) => ({pillar: t(p.title), score: [60,60,20,70,45,50][i]})) /* TODO radar chart pillar percentages */} baseColor={colorMap[questionnaire.title]} title={questionnaire.title} enablers={questionnaire.enablers} isOffscreen={true} />
                         ) : (
                             <FRCChart percentage={result[0]} isOffscreen={true} />
                         )}

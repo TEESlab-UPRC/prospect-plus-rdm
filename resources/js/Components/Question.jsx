@@ -7,7 +7,7 @@ const AnswerList = ({ questionID, ansKeyPrefix, answers, currentAns, required, s
 
     return (
         <div className="grid grid-cols-1 gap-1 answer-list">
-            {scheme && (<span className="text-base font-semibold pp-fg-cyan">{`${num > 0 ? `${num2Letter(num)}. ` : ""}${scheme.title}`}</span>)}
+            {scheme && (<span className="text-base font-semibold pp-fg-cyan">{`${num > 0 ? `${num2Letter(num)}. ` : ""}${t(scheme.title)}`}</span>)}
             <div className="flex flex-row flex-wrap gap-x-4" children={answers.map(a => (
                 <div key={`${ansKeyPrefix}a${a.id}`} >
                     <label className="pp-input">

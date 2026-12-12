@@ -95,8 +95,8 @@ const LegendText = (id, value, entry, index, props) => (<svg {...props} classNam
     <text className={`pp-${id}-bar-legend-rlabel`} dominantBaseline="hanging" x={0} y={0}>{value}</text>
 </svg>);
 
-const BaseBar = ({ chartID, enablerIndex, enablerValIDs, stackId = null, onAnimationStart, baseColor, isOffscreen }) => (
-    <Bar {...{ stackId }} name="Base Score" {...(isOffscreen ? {animationDuration: 0} : {})} dataKey="result" fill={baseColor} {...(enablerIndex > 0 ? {shape: ExtendedBaseBar, legendType: 'none'} : {onAnimationStart})}>
+const BaseBar = ({ chartID, barName, enablerIndex, enablerValIDs, stackId = null, onAnimationStart, baseColor, isOffscreen }) => (
+    <Bar {...{ stackId }} name={barName} {...(isOffscreen ? {animationDuration: 0} : {})} dataKey="result" fill={baseColor} {...(enablerIndex > 0 ? {shape: ExtendedBaseBar, legendType: 'none'} : {onAnimationStart})}>
         {enablerIndex == 0 && (
             <LabelList dataKey="result" position="insideTop" offset={isOffscreen ? 12 : 10} content={props => BaseBarLabel({enablerNum: enablerValIDs.length, ...props})} formatter={Math.round} fill="#fff" className={`pp-${chartID}-bar-rlabel`} background={{ rx: 10, padding: { x: 6, y: 2 }, fillOpacity: 0.2, fill: '#000' }}/>
         )}
@@ -105,12 +105,12 @@ const BaseBar = ({ chartID, enablerIndex, enablerValIDs, stackId = null, onAnima
 
 
 const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title, enablers, onLoaded = null, isOffscreen = false }) => {
+    const { t } = useTransHelper();
     const enablerIdKeyMap = useMemo(() => Object.fromEntries(enablers.map(e => e.id).sort((a, b) => a - b).map((id, i) => [id, i + 1])), [enablers]);
-    const enablerTitles = useMemo(() => Object.fromEntries(enablers.map(e => [e.id, e.title])), [enablers]);
+    const enablerTitles = useMemo(() => Object.fromEntries(enablers.map(e => [e.id, t(e.title)])), [enablers]);
     const enablerValIDs = useMemo(() => Array.from(new Set(barChartPercentages.flatMap(e => Object.keys(e.enablers ?? {})))), [barChartPercentages]);
     const enablerColors = useMemo(() => Object.fromEntries(enablerValIDs.map(eID => [eID, getCSSVar(`pp-enabler-${enablerIdKeyMap[eID]}`)])), [enablerValIDs]);
     const enablerTitleKey = useMemo(() => Object.fromEntries(Object.entries(enablerTitles).map(([id, t]) => [t, enablerIdKeyMap[id]])), [enablerTitles]);
-    const { t } = useTransHelper();
     const [allLoaded, setAllLoaded] = useState(false);
     const [loaded, setLoaded] = useState({bar: false, radar: false});
     const fontFamily = getCSSVar("pp-font-sans");
@@ -154,7 +154,7 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
                 {enablerValIDs.length > 0 ? enablerValIDs.map((eID, ei) => {
                     let enablerKey = `enabler-${enablerIdKeyMap[eID]}`;
                     return (<Fragment key={`bar-stack-${enablerKey}`}>
-                        <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} stackId={enablerKey} enablerIndex={ei} chartID={id} onAnimationStart={onBarAnimationStart} />
+                        <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} barName={t("Base Score")} stackId={enablerKey} enablerIndex={ei} chartID={id} onAnimationStart={onBarAnimationStart} />
                         <ZIndexLayer zIndex={1}>
                             <Bar name={enablerTitles[eID]} {...(isOffscreen ? {animationDuration: 0} : {})} stackId={enablerKey} dataKey={d => d.enablers[eID]} fill={enablerColors[eID]} legendType='triangle'>
                                 <LabelList dataKey={d => d.enablers[eID]} position="top" offset={isOffscreen ? 8 : 4} formatter={Math.round} fill={enablerColors[eID]} className={`pp-${id}-bar-rlabel`}/>
@@ -162,7 +162,7 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
                         </ZIndexLayer>
                     </Fragment>);
                 }) : (
-                    <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} enablerIndex={0} chartID={id} onAnimationStart={onBarAnimationStart} />
+                    <BaseBar {...{ enablerValIDs, baseColor, isOffscreen }} barName={t("Base Score")} enablerIndex={0} chartID={id} onAnimationStart={onBarAnimationStart} />
                 )}
                 <Legend itemSorter={({ value }) => enablerTitleKey[value] ?? -1} formatter={(value, entry, index) => LegendText(id, value, entry, index, { style: { fontFamily: fontFamily, fill: '#777' } })} />
             </BarChart>

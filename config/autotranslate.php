@@ -71,6 +71,8 @@ return [
         'Email',
         'Cookies',
         'cookies',
-        '(EU) 2016/679'
+        '(EU) 2016/679',
+        '101212861',
+        'Green Fund'
     ],
 ];

@@ -56,4 +56,5 @@
     .pp-fg-btn-light {color: var(--pp-btn-text-light-color);}
 
     .pp-br-cyan-light {border-color: var(--pp-cyan-light);}
+    .pp-br-vr {border-color: var(--pp-faint-text-color);}
 }

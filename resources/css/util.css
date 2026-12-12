@@ -8,4 +8,6 @@
     .refilled-data {@apply text-gray-500 italic;}
 
     .content-empty {@apply content-[''];}
+
+    .vr {@apply min-h-full w-0 border-l-[1px] pp-br-vr self-stretch;}
 }

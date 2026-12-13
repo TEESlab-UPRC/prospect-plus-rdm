@@ -18,14 +18,14 @@ namespace App\Models;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property integer $sector_id
- * @property boolean $app_version
+ * @property integer $app_version
  */
 class Analysis extends Model{
     public $timestamps = true;
 
     protected $fillable = [
         'org', 'region', 'country', 'title', 'implementation_start', 'completion_start',
-        'user_id', 'rdm_id', 'frc_id', 'plan_id', 'type_id', 'phase_id', 'sector_id'
+        'user_id', 'rdm_id', 'frc_id', 'plan_id', 'type_id', 'phase_id', 'sector_id', 'app_version'
     ];
 
     protected $casts = [

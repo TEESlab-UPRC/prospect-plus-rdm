@@ -150,7 +150,7 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
             <BarChart title={title} label={title} width={400} height={400} data={barChartPercentages} barGap={0} margin={(isOffscreen ? {top: 30, bottom: 20, right: 8, left: 4} : {top: 15, bottom: 8})} style={{ fontFamily: fontFamily }}>
                 <CartesianGrid strokeDasharray="3 3"/>
                 <XAxis dataKey="title" interval={0} tick={<CustomizedAxisTick isYAxis={false} className={`pp-${id}-bar-rschemes`} style={{ fontWeight: 'bold', fill: '#777' }} offset={isOffscreen ? 8 : 2}/>}/>
-                <YAxis fontSize={15} domain={[0, 100]} tickCount={11} interval="preserveStartEnd" tick={<CustomizedAxisTick isYAxis={true} className={`pp-${id}-bar-rval`} offset={isOffscreen ? 4 : 1}/>}/>
+                <YAxis fontSize={15} allowDecimals={false} allowDataOverflow={true} domain={[0, 100]} tickCount={11} interval="preserveStartEnd" tick={<CustomizedAxisTick isYAxis={true} className={`pp-${id}-bar-rval`} offset={isOffscreen ? 4 : 1}/>}/>
                 {enablerValIDs.length > 0 ? enablerValIDs.map((eID, ei) => {
                     let enablerKey = `enabler-${enablerIdKeyMap[eID]}`;
                     return (<Fragment key={`bar-stack-${enablerKey}`}>

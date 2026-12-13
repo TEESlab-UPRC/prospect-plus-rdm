@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Models\Questionnaire;
 use App\Models\Question;
 use App\Models\Scheme;
+use Barryvdh\Debugbar\Facades\Debugbar;
 
 class QuestionnaireController extends Controller{
     function load(Request $request){
@@ -155,7 +156,7 @@ class QuestionnaireController extends Controller{
             'currentAnswers' => session('currentAnswers'),
             'currentEnablerAnswers' => session('currentEnablerAnswers'),
             'analysisTitle' => session('analysisTitle'),
-            'isLegacyAnalysis' => session('analysis')?->isLegacy(),
+            'isLegacyAnalysis' => session('analysis')?->isLegacy() ?? false,
         ]);
     }
 

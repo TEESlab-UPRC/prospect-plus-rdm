@@ -11,6 +11,7 @@ import { toast } from 'react-toastify';
 import SectorCircleImg from '@/../img/sectors/SectorCircleImg';
 import { analyticsEvent } from '@/Helpers/AnalyticsHelpers';
 import useTransHelper from '@/Helpers/TransHelpers';
+import { mapObjValues, filterObjEntries } from '@/Helpers/DataHelpers';
 
 const onChartLoadCenterDelay = 100;
 
@@ -24,7 +25,7 @@ const imgMap = {
     'Renewable Energy Projects': SectorCircleImg.RenewableEnergy
 }
 
-const colorMap = Object.fromEntries(Object.entries({
+const colorMap = mapObjValues({
     'Public Buildings': "blue",
     'Private Buildings': "cyan",
     'Transport & E-mobility': "green",
@@ -32,10 +33,10 @@ const colorMap = Object.fromEntries(Object.entries({
     'Cross Sectoral': "lime",
     'District Heating & Cooling': "light-viridian",
     'Renewable Energy Projects': "lime"
-}).map(e => [e[0], getCSSVar(`pp-${e[1]}`)]));
+}, v => getCSSVar(`pp-${v}`));
 
-const simplifiedAnswers = answers => answers.map(({value, dataset}) => Object.fromEntries(Object.entries({value, ...dataset}).map(e => [e[0], parseInt(e[1])])));   // to Objects, keeping only their values & related IDs
-const ans2Obj = answers => Object.fromEntries(answers.map(d => [d.questionId, d.schemeId ? Object.fromEntries([[d.schemeId, d.answerId]]) : d.answerId])            // format each entry
+const simplifiedAnswers = answers => answers.map(({value, dataset}) => mapObjValues({value, ...dataset}, v => parseInt(v)));                           // to Objects, keeping only their values & related IDs
+const ans2Obj = answers => Object.fromEntries(answers.map(d => [d.questionId, d.schemeId ? Object.fromEntries([[d.schemeId, d.answerId]]) : d.answerId])    // format each entry
         .reduce((a, c) => a.has(c[0]) ? Object.assign(a.get(c[0]), c[1]) && a : a.set(c[0], c[1]), new Map())); // merge multiple entries belonging to the same questions and transform entry array to object
 const centerToChart = () => {
     let chart = document.getElementById("visible-chart");

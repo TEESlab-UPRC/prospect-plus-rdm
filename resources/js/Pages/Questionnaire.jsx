@@ -14,6 +14,8 @@ import useTransHelper from '@/Helpers/TransHelpers';
 import { mapObjValues, filterObjEntries } from '@/Helpers/DataHelpers';
 
 const onChartLoadCenterDelay = 100;
+const relevanceCoefficientMax = 5;  // used for normalization
+const scalingConstant = 0.541;      // enabler multiplier constant, aka λ
 
 const imgMap = {
     'Public Buildings': SectorCircleImg.PublicBuildings,
@@ -50,7 +52,12 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
     const dlQuestionnaireTitle = isRDM ? questionnaire.title : "Quick Finance Readiness Check";
     const resultFilename = [analysisTitle, dlQuestionnaireTitle, "results"].filter(e => e).join(" - ");
     const maxAns = Math.max(...questionnaire.answers.map(a => a.value));
+    const maxEnablerAns = isRDM ? Object.fromEntries(questionnaire.enablers.map(e => [e.id, e.questions.map(q => Math.max(...q.answers.map(a => a.value))).reduce((acc, m) => acc + m, 0)])) : {};
     const ansInversionMap = Object.fromEntries(questionnaire.questions.map(q => [q.id, q.invert_ans_val]));
+    const relevanceCoefficientMap = isRDM ? mapObjValues(
+        Object.groupBy(questionnaire.enablers.flatMap(e => e.schemes.map(s => [e.id, s.id, s.relevance_coefficient])), i => i[1]),  // group by schema IDs
+        v => Object.fromEntries(v.map(([eID, sID, RC]) => [eID, RC / relevanceCoefficientMax]))                                     // make values normalized relevance coefficients, keyed by enabler IDs
+    ) : {};  // schemaID -> [enablerID -> normalized_RC]
     const pillarMap = isRDM ? Object.fromEntries(questionnaire.pillars.map(p => [p.id, p])) : {};
     const [currentAnswersState, setCurrentAnswersState] = useState(currentAnswers);
     const [initScrollY, setInitScrollY] = useState(window.scrollY);
@@ -73,15 +80,29 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
         if(isEdit && !filled) showResults(document.getElementById("questionnaire-form"));
     }), [currentAnswers]);
 
+    function calcEnablerBoosts(form){
+        let enablerAnswers = simplifiedAnswers(Array.from(form.querySelectorAll(".enablers-container *[data-questionnaire-id]:checked")));
+        let maturityScores = mapObjValues(Object.groupBy(enablerAnswers, i => i.questionnaireId), v => v.reduce((acc, a) => acc + a.value, 0));
+        let normMaturityScores = mapObjValues(maturityScores, (score, eID) => score / maxEnablerAns[eID]);
+        let scoredEnablerIDs = Object.keys(normMaturityScores);
+        return mapObjValues(relevanceCoefficientMap, schemeRCs => mapObjValues(         // map calc onto RC matrix
+            filterObjEntries(schemeRCs, (RC, eID) => scoredEnablerIDs.includes(eID)),   // only get RCs for scored enablers
+            (RC, eID) => normMaturityScores[eID] * RC * scalingConstant * 100           // for each enabler in scheme, multiply by relevance coefficient, scaling constant (λ) & 100 to make it a percentage
+        ));
+    }
+
     function showResults(form){
         let answers = simplifiedAnswers(Array.from(form.querySelectorAll(".main-questionnaire-container :checked")));
         if(answers.length == 0) return;
         let answersWithInversions = getAnswersWithInversions(answers);
-        if(isRDM) setResult(questionnaire.schemes.map(s => ({ // for each scheme included in this questionnaire
-            'title': t(s.title),
-            'result': reduceAns2Percent(answersWithInversions.filter(a => a.schemeId == s.id || (a.schemeId == null && s.questions.includes(a.questionId)))), // filter for included questions in scheme (and scheme, for questions requiring separate answers) and reduce answers to percentage
-            'enablers': {9: 5, 10: 14, 11: 8}
-        })));
+        if(isRDM){
+            let enablerBoosts = isLegacyAnalysis ? {} : calcEnablerBoosts(form);
+            setResult(questionnaire.schemes.map(s => ({ // for each scheme included in this questionnaire
+                'title': t(s.title),
+                'result': reduceAns2Percent(answersWithInversions.filter(a => a.schemeId == s.id || (a.schemeId == null && s.questions.includes(a.questionId)))), // filter for included questions in scheme (and scheme, for questions requiring separate answers) and reduce answers to percentage
+                'enablers': enablerBoosts[s.id]
+            })));
+        }
         else setResult([reduceAns2Percent(answersWithInversions)]);
         analyticsEvent("view_results", {
             questionnaire_title: dlQuestionnaireTitle,
@@ -90,7 +111,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
         setFilled(true);
         if(!env.debug && answers.length < form.getElementsByClassName("answer-list").length)
             toast.warning(t("Missing answers detected! The results might be inaccurate."), {autoClose: 10000});
-        return answers;
+        return answers; // TODO return enabler answers
     }
 
     function onSubmit(e){
@@ -101,7 +122,8 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
         centerToChart();
         answers = ans2Obj(answers);
         setCurrentAnswersState(answers);
-        if(auth.user) router.post(route('questionnaire.store'), {answers}, {preserveState: true, preserveScroll: true,
+        // TODO call setCurrentEnablerAnswersState()
+        if(auth.user) router.post(route('questionnaire.store'), {answers}, {preserveState: true, preserveScroll: true,  // TODO send enablers to server
             onSuccess: () => toast.success(t(`Answers ${filled ? "edited" : "saved"} successfully!`)),
             onError: () => toast.error(t("Failed to save answers!"))
         });

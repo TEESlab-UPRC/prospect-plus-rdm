@@ -75,5 +75,6 @@ The [LICENSE](LICENSE) does not apply to the images included in this repo.
 The fonts in this repo are licensed under the [SIL Open Font License, Version 1.1.](https://scripts.sil.org/OFL)
 
 ## Disclaimer
-This tool was developed under the H2020 PROSPECT+ project.  
-_The PROSPECT+ project has received funding from the European Union’s Horizon 2020 research and innovation programme under grant agreement No 101023271. The content of this page is for information purpose only. The relevant legal instruments and the text of the call shall take precedence over the information contained in this page. The European Commission or CINEA does not accept responsibility for any use made of the information contained therein._
+This tool was developed under the H2020 PROSPECT+ project and updated under the LIFE project PROSPECT CUBE.  
+_Co-funded by the European Union under project ID 101212861. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or CINEA. The content of this page is for information purpose only. The relevant legal instruments and the text of the call shall take precedence over the information contained in this page. Neither the European Union nor the granting authority can be held responsible for them._  
+_Supported by the Green Fund._

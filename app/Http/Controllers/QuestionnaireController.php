@@ -112,17 +112,17 @@ class QuestionnaireController extends Controller{
                     return [
                         'id' => $s->id,
                         'title' => $s->title,
-                        'questions' => $s->questionsSchemes->map(fn($m2) => $m2->question->id)
+                        'questions' => $s->questionsSchemes->map(fn($m2) => $m2->question->id),
+                        'pillars' => $s->pillarsSchemes->map(fn($ps) => [
+                            'id' => $ps->pillar_id,
+                            'weight' => $ps->weight
+                        ])
                     ];
                 }) : null,
                 'pillars' => $q->isRDM ? Pillar::all()->map(function($m){
                     return [
                         'id' => $m->id,
-                        'title' => $m->title,
-                        'schemes' => $m->pillarsSchemes->map(fn($ps) => [
-                            'id' => $ps->scheme_id,
-                            'weight' => $ps->weight
-                        ])
+                        'title' => $m->title
                     ];
                 }) : null,
                 'enablers' => $q->isRDM ? Questionnaire::where('isEnabler', true)->get()->map(function($e) use ($q){

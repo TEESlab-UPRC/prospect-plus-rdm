@@ -23,7 +23,7 @@ const AnswerList = ({ questionID, ansKeyPrefix, answers, currentAns, required, s
 };
 
 const Question = ({ question, answers, currentAnswers, required, schemes = [], questionnaireID = null, num = null, multipleAllowed = false, onChange = null}) => {
-    const currentAns = currentAnswers ? currentAnswers[question.id] : null;
+    const currentAns = currentAnswers ? (questionnaireID != null ? currentAnswers[questionnaireID] : currentAnswers)?.[question.id] : null;
     const commonAnsListProps = {answers, currentAns, required, multipleAllowed, onChange, questionnaireID, questionID: question.id};
     const commonAnsKeyPrefix = `${questionnaireID == null ? '' : `q${questionnaireID}`}q${question.id}`;
     const { t } = useTransHelper();

@@ -107,7 +107,7 @@ class QuestionnaireData extends Seeder{
                     [3, 5.142, "Can your municipality’s own capital (e.g. available municipality budget) support the implementation of the respective financing scheme?", [5, 6, 7, 8, 9], 'mustPass' => [0, 1, 2], 'splitSchemeAnswers' => true],
                     [3, 4.714, "Does your municipality’s financing strategy analyse both public and private, domestic and international, potential funding sources for supporting the identified priorities?", [0], 'mustPass' => [3, 4]],
                     [3, 4.857, "Can your municipality capitalise from lending institutions to support the project’s implementation?", [0, 5, 9], 'mustPass' => [3, 4, 6, 7, 8]],
-                    [3, 4.857, "Does the municipality have a clean credit history (no history of debt default)?", [0, 1, 2], 'invertAnsVal' => true],
+                    [3, 4.857, "Does the municipality have a clean credit history (no history of debt default)?", [0, 1, 2]],
                     [3, 4.714, "Is the current nominal bank lending rate considered relatively low/favourable?", [0, 1, 2]],
                     [3, 5.714, "Is co-financing foreseen and detailed in your municipality’s project proposal budget?"],
                     [3, 5.571, "Will your municipality’s project utilise other innovative sources, such as levies?"],

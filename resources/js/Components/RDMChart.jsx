@@ -111,8 +111,9 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
     const enablerValIDs = useMemo(() => Array.from(new Set(barChartPercentages.flatMap(e => Object.keys(e.enablers ?? {})))), [barChartPercentages]);
     const enablerColors = useMemo(() => Object.fromEntries(enablerValIDs.map(eID => [eID, getCSSVar(`pp-enabler-${enablerIdKeyMap[eID]}`)])), [enablerValIDs]);
     const enablerTitleKey = useMemo(() => Object.fromEntries(Object.entries(enablerTitles).map(([id, t]) => [t, enablerIdKeyMap[id]])), [enablerTitles]);
+    const hasRadarChart = radarChartPercentages && radarChartPercentages.length > 0;
     const [allLoaded, setAllLoaded] = useState(false);
-    const [loaded, setLoaded] = useState({bar: false, radar: false});
+    const [loaded, setLoaded] = useState(Object.assign({bar: false}, hasRadarChart ? {radar: false} : {}));
     const fontFamily = getCSSVar("pp-font-sans");
     const id = isOffscreen ? "offscreen-chart" : "visible-chart";
 
@@ -167,14 +168,16 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
                 <Legend itemSorter={({ value }) => enablerTitleKey[value] ?? -1} formatter={(value, entry, index) => LegendText(id, value, entry, index, { style: { fontFamily: fontFamily, fill: '#777' } })} />
             </BarChart>
         </ResponsiveContainer>
-        <ResponsiveContainer aspect={1.5} width="100%" onResize={(w, h) => onRadarResize(w, h, id)} id={`pp-${id}-radar-container`}>
-            <RadarChart outerRadius="95%" data={radarChartPercentages} className={isOffscreen ? "my-4" : "my-2"} style={{ fontFamily: fontFamily }}>
-                <PolarGrid />
-                <PolarAngleAxis dataKey="pillar" className={`pp-${id}-radar-rpillars`} style={{ fontWeight: 'bold' }} tick={<CustomizedAxisTick className={`pp-${id}-radar-rpillars`} style={{ fontWeight: 'bold' }} isRadial={true} offset={isOffscreen ? 10 : 5} />} />
-                <PolarRadiusAxis axisLine={false} angle={90} domain={[0, 100]} tickCount={11} orientation='left' tick={<CustomizedAxisTick tickFormatter={v => `${v}%`} className={`pp-${id}-radar-rval`} style={{ fill: '#999', fontWeight: 'bold' }} isYAxis={true} offset={isOffscreen ? 8 : 6} />} unit='%' />
-                <Radar {...(isOffscreen ? {animationDuration: 0} : {})} onAnimationStart={() => {onRadarResize(...getContainerRect(id, 'radar'), id); markLoaded('radar');}} dataKey="score" fill={baseColor} fillOpacity={0.3} stroke={baseColor} strokeWidth={isOffscreen ? 4 : 3} />
-            </RadarChart>
-        </ResponsiveContainer>
+        {hasRadarChart && (
+            <ResponsiveContainer aspect={1.5} width="100%" onResize={(w, h) => onRadarResize(w, h, id)} id={`pp-${id}-radar-container`}>
+                <RadarChart outerRadius="95%" data={radarChartPercentages} className={isOffscreen ? "my-4" : "my-2"} style={{ fontFamily: fontFamily }}>
+                    <PolarGrid />
+                    <PolarAngleAxis dataKey="pillar" className={`pp-${id}-radar-rpillars`} style={{ fontWeight: 'bold' }} tick={<CustomizedAxisTick className={`pp-${id}-radar-rpillars`} style={{ fontWeight: 'bold' }} isRadial={true} offset={isOffscreen ? 10 : 5} />} />
+                    <PolarRadiusAxis axisLine={false} angle={90} domain={[0, 100]} tickCount={11} orientation='left' tick={<CustomizedAxisTick tickFormatter={v => `${v}%`} className={`pp-${id}-radar-rval`} style={{ fill: '#999', fontWeight: 'bold' }} isYAxis={true} offset={isOffscreen ? 8 : 6} />} unit='%' />
+                    <Radar {...(isOffscreen ? {animationDuration: 0} : {})} onAnimationStart={() => {onRadarResize(...getContainerRect(id, 'radar'), id); markLoaded('radar');}} dataKey="score" fill={baseColor} fillOpacity={0.3} stroke={baseColor} strokeWidth={isOffscreen ? 4 : 3} />
+                </RadarChart>
+            </ResponsiveContainer>
+        )}
     </div>);
 }
 

@@ -2,7 +2,7 @@ import useTransHelper from "@/Helpers/TransHelpers";
 import { num2Letter } from '@/Helpers/RenderHelpers';
 
 const AnswerList = ({ questionID, ansKeyPrefix, answers, currentAns, required, scheme = null, questionnaireID = null, num = 0, multipleAllowed = false, onChange = null }) => {
-    const isCurrentAns = answer => currentAns != null && (multipleAllowed ? (currentAns ?? []).includes(answer.id) : (scheme == null ? currentAns : currentAns[scheme.id]) == answer.id);
+    const isCurrentAns = answer => currentAns != null && (multipleAllowed ? (currentAns ?? []).some(i => i == answer.id) : (scheme == null ? currentAns : currentAns[scheme.id]) == answer.id);
     const { t } = useTransHelper();
 
     return (

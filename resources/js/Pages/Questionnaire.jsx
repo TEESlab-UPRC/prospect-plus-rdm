@@ -69,7 +69,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
     const [result, setResult] = useState([0]);
     const [pillarResult, setPillarResult] = useState([]);
     const [currentEnablerAnswersState, setCurrentEnablerAnswersState] = useState(currentEnablerAnswers);
-    const [enabledEnablers, setEnabledEnablers] = useState(isRDM ? objArrToObj(questionnaire.enablers, 'id', e => Object.keys(currentEnablerAnswers ?? {}).includes(e.id)) : {});
+    const [enabledEnablers, setEnabledEnablers] = useState(isRDM ? objArrToObj(questionnaire.enablers, 'id', e => Object.keys(currentEnablerAnswers ?? {}).some(i => i == e.id)) : {});
     const { t } = useTransHelper();
 
     const getAnswersWithInversions = answers => answers.map(a => {
@@ -216,7 +216,7 @@ export default function Questionnaire({ auth, env, locale, questionnaire, curren
                         <Question question={{id: 0, note: t("Presence (Screening)"), question: t("Are any of the following institutional enablers operating in or near your municipality?")}}
                                 answers={questionnaire.enablers.map((e, i) => ({id: e.id, value: i, answer: e.title}))}
                                 onChange={onEnablerPresenceAnswerChange}
-                                currentAnswers={Object.entries(enabledEnablers).filter(e => e[1]).map(e => e[0])}
+                                currentAnswers={[Object.entries(enabledEnablers).filter(e => e[1]).map(e => e[0])]}
                                 required={false} multipleAllowed={true} />
                         <div className="flex flex-col gap-5">
                             {questionnaire.enablers.filter(e => enabledEnablers[e.id]).map(e => (

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Analysis;
 use App\Models\AnalysisAnswer;
+use App\Models\AnalysisEnabler;
 use App\Models\Pillar;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
@@ -170,10 +171,15 @@ class QuestionnaireController extends Controller{
         /** @var ?Analysis */
         $analysis = session('analysis');
         if(!$analysis && !$i) return;   // no current analysis or info to create one - can't proceed
-        $qQuestions = $q->questionnaireQuestions->map(fn($m) => $m->question);          // questionnaire's questions
-        $qIDs = $qQuestions->map(fn($m) => $m->id)->toArray();                          // valid question IDs
-        $aIDs = $q->questionnaireAnswers->map(fn($m) => $m->answer->id)->toArray();     // valid answer IDs
-        $sIDs = $q->questionnairesSchemes->map(fn($m) => $m->scheme->id)->toArray();    // valid scheme IDs
+        $qQuestions = $q->questionnaireQuestions->map(fn($m) => $m->question);              // questionnaire's questions
+        $qIDs = $qQuestions->map(fn($m) => $m->id)->toArray();                              // valid question IDs
+        $aIDs = $q->questionnaireAnswers->map(fn($m) => $m->answer->id)->toArray();         // valid answer IDs
+        $sIDs = $q->questionnairesSchemes->map(fn($m) => $m->scheme->id)->toArray();        // valid scheme IDs
+        $eqaIDs = Questionnaire::where('isEnabler', true)->get()->mapWithKeys(fn($e) => [   // valid enabler IDs => [question IDs => answer IDs]
+            $e->id => $e->questionnaireQuestions->map(fn($qq) => $qq->question)->mapWithKeys(fn($eq) => [
+                $eq->id => $eq->questionsAnswers->map(fn($qa) => $qa->answer->id)
+            ])
+        ])->toArray();
         $request->validate([
             'answers' => 'required|array:' . join(',', $qIDs),                          // keys must be valid question IDs
             'answers.*' => [
@@ -189,6 +195,19 @@ class QuestionnaireController extends Controller{
                     }else{
                         if($expects_split_scheme_answers) return $fail($attribute . ' is invalid: question expects split scheme answers.');
                         if(!in_array($value, $aIDs)) return $fail($attribute . ' is invalid: ' . $value . ' is not a valid answer ID.');
+                    }
+                }
+            ],
+            'enabler_answers' => 'array:' . join(',', array_keys($eqaIDs)),
+            'enabler_answers.*' => [
+                'required_with:enabler_answers',
+                'array',
+                function($attribute, $value, $fail) use ($eqaIDs){
+                    if(!is_array($value)) return $fail($attribute . ' value is invalid: ' . $value . ' is not an array.');
+                    $enablerQAs = $eqaIDs[substr($attribute, 16)];
+                    foreach ($value as $qID => $aID) {
+                        if(!array_key_exists($qID, $enablerQAs)) return $fail($attribute . ' value is invalid: ' . $qID . ' is not a valid question ID.');
+                        if(!in_array($aID, $enablerQAs[$qID])) return $fail($attribute . ' value is invalid: question ' . $qID . '\'s value is not a valid answer ID for it.');
                     }
                 }
             ]
@@ -232,6 +251,35 @@ class QuestionnaireController extends Controller{
                     ]]
             ), array_keys($ans), array_values($ans))),
             ['analysis_id', 'questionnaire_id', 'question_id', 'scheme_id'],
+            ['answer_id']
+        );
+
+        $enAns = $request->input('enabler_answers');  // enabler answer array in format enabler_id => array(question_id => answer_id)
+        $enIDs = array_keys($enAns);
+        AnalysisEnabler::where('analysis_id', $analysis->id)    // remove entries for deselected enablers
+                ->whereNotIn('enabler_id', $enIDs)
+                ->delete();
+        AnalysisEnabler::upsert(                                // add newly selected enablers
+            array_map(fn($eID) => [
+                'analysis_id' => $analysis->id,
+                'enabler_id' => $eID
+            ], $enIDs),
+            ['analysis_id', 'enabler_id']
+        );
+        AnalysisAnswer::where('analysis_id', $analysis->id)
+                ->whereIn('questionnaire_id', array_keys($eqaIDs))      // get enabler related answers
+                ->whereNotIn('questionnaire_id', $enIDs)                // get the ones that are not in the submitted answers
+                ->delete();                                             // delete answers for enablers that are not selected anymore
+        AnalysisAnswer::upsert(
+            array_merge(...array_map(fn($eID, $qa) => array_merge(array_map(    // flatMap each enabler => question => answer entry
+                fn($qID, $aID) => [
+                    'analysis_id' => $analysis->id,
+                    'questionnaire_id' => $eID,
+                    'question_id' => $qID,
+                    'answer_id' => $aID
+                ], array_keys($qa), array_values($qa)
+            )), $enIDs, array_values($enAns))),
+            ['analysis_id', 'questionnaire_id', 'question_id'],
             ['answer_id']
         );
 

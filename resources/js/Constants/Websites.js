@@ -8,6 +8,7 @@ export const TEESlab = "https://teeslab.unipi.gr/";
 export const PROSPECT = "https://h2020prospect.eu/";
 export const PPLearningHandbooks = "https://h2020prospect.eu/learning-handbooks";
 export const PPLearningProgramme = "https://h2020prospect.eu/explore-prospect-academy";
+export const PPStories = "https://h2020prospect.eu/prospect-stories";
 export const Consortium = {
     adelphi:     "https://adelphi.de/en",
     AESS:        "https://aessenergy.it/",
@@ -44,6 +45,7 @@ export default {
     PROSPECT,
     PPLearningHandbooks,
     PPLearningProgramme,
+    PPStories,
     Consortium,
     SchemePDF
 };

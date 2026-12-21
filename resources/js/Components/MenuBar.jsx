@@ -1,6 +1,6 @@
+import Resources from '@/Components/Resources';
 import Menu from '@/Components/Menu';
 import { TEESlabLogo, PROSPECTlogo } from '@/Components/Logo';
-import { GlossaryLink, GuidelinesLink } from './ExtLink';
 import useTransHelper from '@/Helpers/TransHelpers';
 
 const MenuBar = ({ user }) => {
@@ -13,11 +13,7 @@ const MenuBar = ({ user }) => {
                 <PROSPECTlogo />
             </div>
             <div>
-                <div className="menubar-links">
-                    <GlossaryLink text={t("Glossary of financial terms")} className="hidden min-[925px]:block"/>
-                    <GlossaryLink text={t("Glossary")} className="min-[925px]:hidden"/>
-                    <GuidelinesLink text={t("Guidelines")}/>
-                </div>
+                <Resources />
                 <Menu user={user}/>
             </div>
         </div>

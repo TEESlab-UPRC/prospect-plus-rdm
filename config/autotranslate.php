@@ -45,6 +45,7 @@ return [
         'TEESlab',
         'PROSPECT',
         'PROSPECT+',
+        'LIFE PROSPECT CUBE',
         'HORIZON 2020',
         'Horizon 2020',
         'SEAPs',

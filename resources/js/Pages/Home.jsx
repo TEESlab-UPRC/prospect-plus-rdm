@@ -24,47 +24,61 @@ export default function Home({ auth, env, locale }) {
             <hr />
             <div className="flex flex-col gap-3 text-left pp-text">
                 <h3 className="text-center" {...tHTML(`
-                    Innovative financing is an option for urban climate and sustainable development projects,
-                    but cities, municipalities and regions need to know how to activate and use it.
-                    The Recommendation-Decision Matrix tool is working to that effect!
+                    Explore financing options. Assess your readiness. Unlock opportunities.
                 `)}/>
                 <p {...tHTML(`
-                    The <b>Recommendation-Decision Matrix tool</b> is designed to support local governments on their <b>first
-                    decision-making steps</b> against a wide array of <b>innovative schemes</b> for financing their climate and
-                    sustainability actions. A <b>practical</b> and <b>easy-to-use tool</b>, <b>free</b> and <b>accessible</b> to all local and regional
-                    authorities and their implementing agencies, who are looking at ways to increase or diversify their funding base
-                    in order to bridge their municipal infrastructure needs across <b>5 different sectors</b>:
+                    Innovative financing can help cities turn their energy and climate ambitions into concrete investments.
+                    But how can they identify and activate the right financing opportunities?
+                `)}/>
+                <p {...tHTML(`
+                    The <b>PROSPECT Recommendation – Decision Matrix tool</b> is designed to help them take these first steps!
+                `)}/>
+                <p {...tHTML(`
+                    A <b>practical</b>, <b>interactive</b> and <b>easy-to-use</b> tool, <b>freely accessible</b> to all local and regional authorities and their implementing agencies,
+                    it supports informed decision-making and the exploration of innovative financing schemes across <b>six thematic areas</b>:
                 `)}/>
                 <ul>
                     <li>{t("Public Buildings")}</li>
                     <li>{t("Private Buildings")}</li>
-                    <li>{t("Public Lightning")}</li>
-                    <li>{t("Transportation")}</li>
-                    <li>{t("Cross-Sectoral")}</li>
+                    <li>{t("Lightning")}</li>
+                    <li>{t("Transport & E-mobility")}</li>
+                    <li>{t("District Heating & Cooling")}</li>
+                    <li>{t("Renewable Energy Projects")}</li>
                 </ul>
-                <p {...tHTML("For each <b>sector of recommendation</b>, there are specific <b>innovative financing schemes</b> that could be best employed.")}/>
+                <p {...tHTML("<b>How does the tool work?</b> The upgraded Recommendation – Decision Matrix tool combines three complementary assessment layers:")}/>
+                <ul>
+                    <li {...tHTML(`
+                        <b>Thematic applicability:</b> identification of relevant financing schemes for the selected thematic area.
+                    `)}/>
+                    <li {...tHTML(`
+                        <b>Municipal capacity assessment:</b> 31 questions structured around six readiness pillars,
+                        with a differentiated weighting system informed by the expertise of PROSPECT mentors.
+                    `)}/>
+                    <li {...tHTML(`
+                        <b>Institutional enablers assessment:</b> evaluation of the potential contribution of Energy Agencies,
+                        Energy Communities and One-Stop Shops, based on their presence, maturity and relevance to each financing scheme.
+                    `)}/>
+                </ul>
                 <p {...tHTML(`
-                    For each <b>specific scheme</b> an easy-to-grasp list of questions is used to identify an <b>ease of implementation
-                    rate (%)</b>, based on the user’s responses on <b>project-specific characteristics</b> and the <b>general framework conditions</b>.
+                    Through enhanced visualisations, the tool provides a context-specific indication of the <b>Ease of Implementation</b> of each relevant financing scheme,
+                    helping users identify strengths, readiness gaps and opportunities for institutional collaboration.
                 `)}/>
                 <p {...tHTML(`
-                    <b>Analysis</b> is meant to be repeated <b>over time</b> alongside the early stages of city planning or projects’ preparation
-                    process and can also serve as a <b>capacity building resource</b> enabling a concise overview of new and innovative
-                    financing instruments and an interpretation of their mechanisms and areas of application.
+                    Users can complement their assessment with the <b>Quick Finance Readiness Check</b>, which provides a preliminary indication of their project's financial maturity.
                 `)}/>
                 <p {...tHTML(`
-                    How does the tool work? All the questions are equally weighted and by positively responding
-                    to them the ease of implementation rate increases - this holds reversely for question 18.
+                    The assessment is designed to be <b>repeated over time</b> throughout project planning and preparation,
+                    while also serving as <b>a capacity-building resource</b> for exploring innovative financing mechanisms and their areas of application.
                 `)}/>
                 <p {...tHTML("<b>First-time user?</b> Check out the :GuidelinesLink.", {GuidelinesLink: (<GuidelinesLink text={t("Recommendation-Decision Matrix tool User Guide")}/>)})}/>
             </div>
             <button type="button" onClick={start} className="self-center my-2 text-2xl w-52 sm:w-64 pp-btn-green justify-self-center">{t("Start!")}</button>
             <p className="text-sm pp-text" {...tHTML(`
-                The <b>Recommendation-Decision Matrix tool</b> has been developed in :PROSPECTlink, a capacity-building HORIZON 2020 project aiming at bringing
-                together EU municipalities and empowering them to make more informed decisions on implementing their local energy and climate plans
-                (e.g. SEAPs, SECAPs, etc.) by using the appropriate :PPLearningProgrammeLink.
+                Originally developed under the Horizon 2020 PROSPECT project and subsequently upgraded through PROSPECT+,
+                the Recommendation – Decision Matrix tool has been further enhanced under :PROSPECTlink,
+                strengthening the capacity of local and regional authorities to explore :PPLearningProgrammeLink for their sustainable energy and climate investments.
             `, {
-                PROSPECTlink: (<PROSPECTlink text={t("PROSPECT")}/>),
+                PROSPECTlink: (<PROSPECTlink text={t("LIFE PROSPECT CUBE")}/>),
                 PPLearningProgrammeLink: (<PPLearningProgrammeLink text={t("innovative financing schemes")}/>)
             })}/>
             <ConsortiumLogos />

@@ -7,7 +7,7 @@ export const Guidelines = Files.Guidelines;
 export const TEESlab = "https://teeslab.unipi.gr/";
 export const PROSPECT = "https://h2020prospect.eu/";
 export const PPLearningHandbooks = "https://h2020prospect.eu/learning-handbooks";
-export const PPLearningProgramme = "https://h2020prospect.eu/learning-programme";
+export const PPLearningProgramme = "https://h2020prospect.eu/explore-prospect-academy";
 export const Consortium = {
     adelphi:     "https://adelphi.de/en",
     AESS:        "https://aessenergy.it/",

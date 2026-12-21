@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use App\Models\Questionnaire;
 use App\Models\Question;
 use App\Models\Scheme;
-use Barryvdh\Debugbar\Facades\Debugbar;
 
 class QuestionnaireController extends Controller{
     function load(Request $request){
@@ -53,7 +52,7 @@ class QuestionnaireController extends Controller{
                     )->toArray();
             array_walk($invalidAns, fn($a) => $a->delete());    // delete invalid entries
             $ans = array_replace_recursive(...array_map(fn($m) => [$m[0] => is_array($m[1]) ? [$m[1][0] => $m[1][1]] : $m[1]], $ans));
-            $enAns = AnalysisAnswer::where('analysis_id', $analysis->id)    // TODO test
+            $enAns = AnalysisAnswer::where('analysis_id', $analysis->id)
                     ->whereIn('questionnaire_id', $analysis->analysesEnablers->map(fn($ae) => $ae->enabler_id))
                     ->get()->toArray();
             $enAns = array_map(fn($e) => array_replace([], ...array_map(fn($a) => [$a['question_id'] => $a['answer_id']], $e)), static::groupBy($enAns, 'questionnaire_id'));
@@ -126,7 +125,7 @@ class QuestionnaireController extends Controller{
                         'title' => $m->title
                     ];
                 }) : null,
-                'enablers' => $q->isRDM ? Questionnaire::where('isEnabler', true)->get()->map(function($e) use ($q){
+                'enablers' => $q->isRDM ? Questionnaire::where('isEnabler', true)->get()->map(function($e){
                     return [
                         'id' => $e->id,
                         'title' => $e->title,

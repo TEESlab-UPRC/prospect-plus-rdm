@@ -12,11 +12,12 @@ import { Fragment } from 'react';
 const lg = 0.3;     // msg vertical line gap mod
 
 const getMsg = t => t(`
-    Thank you for using the PROSPECT Decision Matrix Tool to check which financing scheme will be the most suitable for your local authority to implement the planned
-    or ongoing local sustainable energy project for your city. Please note that all results have been automatically determined based on your answers, indicating an ease of
-    implementation rate (%) for each available financing scheme against the general framework conditions. More information on the set of financing alternatives is also
-    available on the PROSPECT :PPLearningHandbooksLink.
-`, {PPLearningHandbooksLink: (<PPLearningHandbooksLink text={t("Learning Handbooks")}/>)});
+    Thank you for using the PROSPECT Recommendation-Decision Matrix tool to explore financing options for your local sustainable energy and climate projects.
+    Based on your responses, the results indicate the Ease of Implementation (EoI) of each relevant financing scheme (%), reflecting municipal readiness and the potential
+    contribution of institutional enablers. The bar chart presents the EoI results, while the radar chart illustrates your municipal readiness profile across six pillars.
+
+    For further insights into financing schemes and the role of institutional enablers, explore the :PPLearningHandbooksLink.
+`, {PPLearningHandbooksLink: (<PPLearningHandbooksLink text={t("PROSPECT Learning Handbooks")}/>)});
 
 const svgAutoCrop = id => Array.from(document.getElementById(id).getElementsByClassName("svg-autocrop")).forEach(svg =>  cropToContent(svg, true, true));
 

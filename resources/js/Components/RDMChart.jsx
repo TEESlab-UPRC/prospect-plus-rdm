@@ -149,7 +149,7 @@ const RDMChart = ({ barChartPercentages, radarChartPercentages, baseColor, title
             <text x="50%" y={6} textAnchor="middle" dominantBaseline="hanging" className={`pp-${id}-rtitle`} style={{ fontWeight: 'bold', fill: '#777' }}>{t(title)}</text>
         </svg>
         <ResponsiveContainer aspect={2} width="100%" onResize={(w, h) => onBarResize(w, h, barChartPercentages.length, enablerValIDs.length, id)} id={`pp-${id}-bar-container`} className="chart-legend-mods">
-            <BarChart title={title} label={title} width={400} height={400} data={barChartPercentages} barGap={0} margin={(isOffscreen ? {top: 30, bottom: 20, right: 8, left: 4} : {top: 15, bottom: 8})} style={{ fontFamily: fontFamily }}>
+            <BarChart title={title} label={title} width={400} height={400} data={barChartPercentages} barGap={0} margin={(isOffscreen ? {top: 30, bottom: 20, right: 8, left: 4} : {top: 15, bottom: 8})} style={{ fontFamily: fontFamily }} key={`bar-chart-${id}-${enablerValIDs.join(";")}`}>
                 <CartesianGrid strokeDasharray="3 3"/>
                 <XAxis dataKey="title" interval={0} tick={<CustomizedAxisTick isYAxis={false} className={`pp-${id}-bar-rschemes`} style={{ fontWeight: 'bold', fill: '#777' }} offset={isOffscreen ? 8 : 2}/>}/>
                 <YAxis fontSize={15} allowDecimals={false} allowDataOverflow={true} domain={[0, 100]} tickCount={11} interval="preserveStartEnd" tick={<CustomizedAxisTick isYAxis={true} className={`pp-${id}-bar-rval`} offset={isOffscreen ? 4 : 1}/>}/>

@@ -9,12 +9,12 @@ const Footer = () => {
             <div className="footer-disclaimer">
                 <div>
                     <img src={MiscImg.LifeProgramme}/>
-                    <p {...tHTML("Co-funded by the European Union under project ID 101212861.")} />
+                    <p>Co-funded by the European Union under project ID 101212861.</p>
                 </div>
                 <div className="vr"></div>
                 <div>
                     <img src={MiscImg.GreenFund}/>
-                    <p {...tHTML("Supported by the Green Fund.")} />
+                    <p>Supported by the Green Fund.</p>
                 </div>
             </div>
         </footer>

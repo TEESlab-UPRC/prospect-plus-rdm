@@ -12,17 +12,19 @@
     .pp-table tr:last-child td:last-child {border-bottom-right-radius: 0.375rem;}
     .pp-table button {@apply pp-table-btn;}
     .pp-table-btn {@apply pp-btn-common text-sm py-1 px-2 rounded;}
-    .pp-table-btn-blue, .pp-table-btn-cyan, .pp-table-btn-lime, .pp-table-btn-green, .pp-table-btn-red {@apply pp-table-btn pp-fg-btn-light;}
+    .pp-table-btn-blue, .pp-table-btn-cyan, .pp-table-btn-viridian, .pp-table-btn-lime, .pp-table-btn-green, .pp-table-btn-red {@apply pp-table-btn pp-fg-btn-light;}
     .pp-table-btn-yellow, .pp-table-btn-lime-trans {@apply pp-table-btn pp-fg-btn-dark;}
     .pp-table-btn-blue {@apply pp-bg-blue;}
     .pp-table-btn-yellow {@apply pp-bg-yellow;}
     .pp-table-btn-cyan {@apply pp-bg-cyan;}
+    .pp-table-btn-viridian {@apply pp-bg-viridian;}
     .pp-table-btn-lime {@apply pp-bg-lime;}
     .pp-table-btn-green {@apply pp-bg-green;}
     .pp-table-btn-red {@apply pp-bg-red;}
     .pp-table-btn-lime-trans {@apply pp-bg-lime-trans;}
     .pp-table-hover {@apply pp-bg-table-hover;}
     .pp-table-del {@apply pp-bg-table-del;}
+    .pp-table-upd {@apply pp-bg-table-upd;}
 
     .pp-analysis-list-table {@apply pp-table;}
     .pp-analysis-list-table tr > *:nth-last-child(-n+3) {@apply text-center;}

@@ -71,8 +71,9 @@ class Analysis extends Model{
         return config('app.version', 1) > $this->app_version;
     }
 
-    public function updateVersion(){
+    public function updateVersion(): bool{
+        if($this->rdm?->isLegacy) return false; // cannot update for legacy sectors
         $this->app_version = config('app.version', 1);
-        $this->save();
+        return $this->save();
     }
 }

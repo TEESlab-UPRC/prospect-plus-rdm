@@ -39,6 +39,7 @@
     .pp-bg-red {background-color: var(--pp-red);}
     .pp-bg-table-hover {background-color: var(--pp-yellow-light);}
     .pp-bg-table-del {background-color: var(--pp-red-light);}
+    .pp-bg-table-upd {background-color: var(--pp-lime-light);}
 
     .tl-fg-blue {color: var(--tl-blue);}
     .pp-fg-blue-light {color: var(--pp-blue-light);}

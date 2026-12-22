@@ -11,11 +11,16 @@ class AnalysisListController extends Controller{
         if(!$request->user()) return redirect('/');
         $data = Analysis::where('user_id', $request->user()->id)
                 ->oldest()->get()
-                ->map(fn($a) => array_merge($a->only(['id', 'org', 'title']), [
-                    'sector' => $a->rdm ? $a->rdm->title : null,
-                    'hasRDM' => !!$a->rdm,
-                    'hasFRC' => !!$a->frc
-                ]));
+                ->map(function($a) {
+                    $rdm = $a->rdm;
+                    return array_merge($a->only(['id', 'org', 'title']), [
+                        'sector' => $rdm?->title,
+                        'hasRDM' => !!$rdm,
+                        'hasFRC' => !!$a->frc,
+                        'isLegacy' => $a->isLegacy(),
+                        'isLegacySector' => $rdm?->isLegacy
+                    ]);
+                });
         return Inertia::render('AnalysisList', ['analyses' => $data]);
     }
 
@@ -23,6 +28,14 @@ class AnalysisListController extends Controller{
         $analysis = static::getAnalysis($request);
         if(!$analysis) return;
         $analysis->delete();
+        return to_route('analyses.render');
+    }
+
+    function update(Request $request){
+        $analysis = static::getAnalysis($request);
+        if(!$analysis) return;
+        if($analysis->rdm?->isLegacy) static::invalid("cannot update analysis with legacy sector", [$analysis->rdm->title]);
+        $analysis->updateVersion();
         return to_route('analyses.render');
     }
 }

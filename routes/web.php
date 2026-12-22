@@ -62,6 +62,7 @@ Route::post('/questionnaire/store', [QuestionnaireController::class, 'store'])->
 
 Route::get('/analyses', [AnalysisListController::class, 'render'])->name('analyses.render');
 Route::post('/analyses/delete', [AnalysisListController::class, 'delete'])->name('analyses.delete');
+Route::post('/analyses/update', [AnalysisListController::class, 'update'])->name('analyses.update');
 
 Route::get('/profile', [ProfileEditController::class, 'render'])->name('profile.render');
 Route::post('/profile/store', [ProfileEditController::class, 'store'])->name('profile.store');

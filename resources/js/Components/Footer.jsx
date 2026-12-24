@@ -1,9 +1,6 @@
 import MiscImg from "@/../img/misc/MiscImg";
-import useTransHelper from "@/Helpers/TransHelpers";
 
 const Footer = () => {
-    const { tHTML } = useTransHelper();
-
     return (
         <footer>
             <div className="footer-disclaimer">

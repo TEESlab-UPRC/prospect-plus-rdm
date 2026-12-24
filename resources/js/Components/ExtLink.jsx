@@ -23,6 +23,7 @@ export const SVGCompatExtLink = ({ style = {}, text = null, chartCompat = false,
     </ExtLink>
 );
 
+export const TEESlabLink = props => (<ExtLinkWDef {...props} defText="TEESlab" dest={Websites.TEESlab}/>);
 export const RepoLink = props => (<ExtLinkWDef {...props} defText="repository" dest={Websites.Repo}/>);
 export const GlossaryLink = props => (<ExtLinkWDef {...props} defText="Glossary of financial terms" dest={Websites.Glossary} forceNewTab={true}/>);
 export const GuidelinesLink = props => (<ExtLinkWDef {...props} defText="Guidelines" dest={Websites.Guidelines} forceNewTab={true}/>);
